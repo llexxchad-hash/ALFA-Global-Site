@@ -37,16 +37,6 @@ const teamMembers = [
     color: 'charcoal',
   },
   {
-    name: 'Josephus Bartee',
-    role: 'Human Resources Manager',
-    initials: 'JB',
-    image: '/images/team/HRM.jpeg',
-    imagePosition: 'center 25%',
-    bio: 'Josephus Bartee serves as the Human Resources Manager at ALFA Global Ltd, where he leads talent acquisition, team development, and organizational culture initiatives. With a keen eye for identifying and nurturing top talent, Josephus ensures that ALFA Global attracts and retains the skilled professionals needed to drive the company\'s mission forward. He is dedicated to building a collaborative, inclusive work environment that empowers every team member to thrive and contribute to ALFA Global\'s impact across Africa.',
-    featured: false,
-    color: 'charcoal',
-  },
-  {
     name: 'Emmanuel George',
     role: 'Senior Software Developer',
     initials: 'EG',

@@ -25,97 +25,167 @@ export default function ProjectsPage() {
       </section>
 
       {/* ══════ HANDYLINK CONNECT — LIVE PRODUCT ══════ */}
-      <section id="product" className="section products-section" style={{ paddingTop: 96, paddingBottom: 96, background: 'linear-gradient(to bottom, var(--bg-navy) 0%, var(--navy-dark) 100%)' }}>
+      <section id="product" className="handylink-section">
         <div className="container">
-          <AnimateOnScroll>
-            <div style={{ marginBottom: 56, textAlign: 'center' }}>
-              <span className="section-label" style={{ color: 'var(--gold)', textTransform: 'uppercase', fontSize: '12px', fontWeight: '600', letterSpacing: '2px' }}>Live Product</span>
-              <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: '700', letterSpacing: '-0.3px', color: 'var(--text-on-navy)', marginTop: 12, marginBottom: 28 }}>HandyLink Connect</h2>
-              <p style={{ color: 'var(--text-on-navy)', fontSize: '17px', lineHeight: '1.75', maxWidth: '640px', margin: '0 auto' }}>Find local services, explore provider profiles, and request a booking through HandyLink Connect. For service providers, a monthly subscription offers a place to showcase their work and connect with customers.</p>
-            </div>
-          </AnimateOnScroll>
-
-          <AnimateOnScroll delay={100}>
-            <div className="handylink-showcase">
-              <div style={{ background: 'var(--bg-navy)', borderRadius: '20px', overflow: 'hidden', padding: '48px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="handylink-grid">
+            {/* Left: Product Preview */}
+            <AnimateOnScroll className="handylink-preview-wrapper">
+              <div className="handylink-preview-box">
                 <HandyLinkPreview />
               </div>
-            </div>
-          </AnimateOnScroll>
+            </AnimateOnScroll>
 
-          <AnimateOnScroll delay={150}>
-            <div style={{ marginTop: 48, display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
+            {/* Right: Product Info */}
+            <AnimateOnScroll delay={100} className="handylink-content">
+              <div>
+                <span className="product-badge-live">
+                  <span className="badge-dot"></span>
+                  Live Product
+                </span>
+                <h2 className="handylink-title">HandyLink Connect</h2>
+                <p className="handylink-description">{handyLinkDescription}</p>
+              </div>
+
+              <div className="handylink-features">
+                <div className="feature-column">
+                  <h4 className="feature-title">For Customers</h4>
+                  <ul className="feature-list">
+                    <li>
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
+                        <path d="M6 8L7.5 9.5L10 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Search and discover services
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
+                        <path d="M6 8L7.5 9.5L10 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Explore provider profiles
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
+                        <path d="M6 8L7.5 9.5L10 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Request a booking
+                    </li>
+                  </ul>
+                </div>
+                <div className="feature-column">
+                  <h4 className="feature-title">For Professionals</h4>
+                  <ul className="feature-list">
+                    <li>
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
+                        <path d="M6 8L7.5 9.5L10 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Create a business profile
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
+                        <path d="M6 8L7.5 9.5L10 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Showcase your work
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
+                        <path d="M6 8L7.5 9.5L10 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Monthly subscription access
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
               <DownloadButtons />
-            </div>
-          </AnimateOnScroll>
+            </AnimateOnScroll>
+          </div>
         </div>
       </section>
 
       {/* ══════ FEEZA — UPCOMING PROJECT ══════ */}
-      <section id="feeza" className="section feeza-section" style={{ paddingTop: 96, paddingBottom: 96, background: 'var(--ivory)' }}>
+      <section id="feeza" className="feeza-section">
         <div className="container">
-          <AnimateOnScroll>
-            <div style={{ marginBottom: 56, textAlign: 'center' }}>
-              <span className="section-label" style={{ color: 'var(--navy)', textTransform: 'uppercase', fontSize: '12px', fontWeight: '600', letterSpacing: '2px' }}>Upcoming Project</span>
-              <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: '700', letterSpacing: '-0.3px', color: 'var(--navy)', marginTop: 12 }}>Tuition clearance with a tap.</h2>
-            </div>
-          </AnimateOnScroll>
-
-          <AnimateOnScroll delay={100}>
-            <div className="feeza-showcase">
-              <div className="feeza-showcase-left">
+          <div className="feeza-grid">
+            {/* Left: Student ID Card */}
+            <AnimateOnScroll className="feeza-card-wrapper">
+              <div className="feeza-card-image">
                 <img 
                   src="/images/feeza-student-id.png" 
-                  alt="FEEZA NFC Student ID Card" 
-                  style={{ width: '100%', maxWidth: '320px', height: 'auto', borderRadius: '16px', boxShadow: 'var(--shadow-lg)' }}
+                  alt="FEEZA NFC Student ID Card demonstration" 
+                  loading="lazy"
                 />
               </div>
-              <div className="feeza-showcase-right">
-                <p style={{ color: 'var(--text-secondary)', fontSize: '17px', lineHeight: '1.8', marginBottom: '24px' }}>
+            </AnimateOnScroll>
+
+            {/* Right: Project Details */}
+            <AnimateOnScroll delay={100} className="feeza-content">
+              <div>
+                <span className="product-badge-upcoming">
+                  <span className="badge-dot-upcoming"></span>
+                  Upcoming Project
+                </span>
+                <h2 className="feeza-title">Tuition clearance with a tap.</h2>
+                <p className="feeza-description">
                   FEEZA is an upcoming project from ALFA Global for Liberian schools. At the start of a clearance session, authorized staff would select the class, academic year, and semester once. Each student would then tap a school-issued ID so staff could check the student&apos;s identity, outstanding balance, and clearance status against the school&apos;s records.
                 </p>
-                
-                <div style={{ marginBottom: '28px' }}>
-                  <h4 style={{ color: 'var(--navy)', fontSize: '15px', fontWeight: '600', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>How it works:</h4>
-                  <ol style={{ paddingLeft: '20px', color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.8' }}>
-                    <li style={{ marginBottom: '8px' }}>Staff select the class, academic year, and semester at session start</li>
-                    <li style={{ marginBottom: '8px' }}>Student taps their NFC-enabled school ID</li>
-                    <li style={{ marginBottom: '8px' }}>Staff immediately see the student&apos;s identity, balance, and clearance status</li>
-                    <li>Schools retain full control over balances and clearance decisions</li>
-                  </ol>
-                </div>
-
-                <p style={{ color: 'var(--text-muted)', fontSize: '14px', lineHeight: '1.7', marginBottom: '28px', fontStyle: 'italic' }}>
-                  FEEZA is a verification and reporting tool in development. It does not process payments, is not yet deployed in schools, and has no confirmed school partners at this time.
-                </p>
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', flexDirection: 'column' }}>
-                  <a 
-                    href="/assets/FEEZA-Project-Brief.pdf" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="btn-gold"
-                    style={{ display: 'inline-flex', textAlign: 'center' }}
-                  >
-                    Read the FEEZA project brief
-                    <svg viewBox="0 0 16 16" fill="none" style={{ width: 16, height: 16 }}>
-                      <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
-                  <a 
-                    href="mailto:alfagloballtd4@gmail.com?subject=FEEZA%20school%20inquiry"
-                    className="btn-gold"
-                    style={{ display: 'inline-flex', textAlign: 'center' }}
-                  >
-                    Bring FEEZA to your school
-                    <svg viewBox="0 0 16 16" fill="none" style={{ width: 16, height: 16 }}>
-                      <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
-                </div>
               </div>
-            </div>
-          </AnimateOnScroll>
+
+              <div className="feeza-process">
+                <h4 className="process-title">How it works:</h4>
+                <ol className="process-steps">
+                  <li>
+                    <span className="step-number">1</span>
+                    <span className="step-text">Staff select the class, academic year, and semester at session start</span>
+                  </li>
+                  <li>
+                    <span className="step-number">2</span>
+                    <span className="step-text">Student taps their NFC-enabled school ID</span>
+                  </li>
+                  <li>
+                    <span className="step-number">3</span>
+                    <span className="step-text">Staff immediately see the student&apos;s identity, balance, and clearance status</span>
+                  </li>
+                  <li>
+                    <span className="step-number">4</span>
+                    <span className="step-text">Schools retain full control over balances and clearance decisions</span>
+                  </li>
+                </ol>
+              </div>
+
+              <p className="feeza-disclaimer">
+                FEEZA is a verification and reporting tool in development. It does not process payments, is not yet deployed in schools, and has no confirmed school partners at this time.
+              </p>
+
+              <div className="feeza-actions">
+                <a 
+                  href="/assets/FEEZA-Project-Brief.pdf" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="btn-gold"
+                >
+                  Read the FEEZA project brief
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M6 2H3V14H13V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M14 2L7 9M14 2H10M14 2V6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
+                <a 
+                  href="mailto:alfagloballtd4@gmail.com?subject=FEEZA%20school%20inquiry"
+                  className="btn-outline"
+                >
+                  Bring FEEZA to your school
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M2 4L8 9L14 4M2 2H14C14.5523 2 15 2.44772 15 3V13C15 13.5523 14.5523 14 14 14H2C1.44772 14 1 13.5523 1 13V3C1 2.44772 1.44772 2 2 2Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </AnimateOnScroll>
+          </div>
         </div>
       </section>
 

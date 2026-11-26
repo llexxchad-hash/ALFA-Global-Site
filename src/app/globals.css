@@ -13,41 +13,48 @@
   --font-display: var(--font-playfair), 'Playfair Display', Georgia, serif;
   --font-body:    var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
 
-  /* Background */
-  --bg:         #FFFFFF;
-  --bg-warm:    #F9F8F4;   /* warm off-white for alternating sections */
+  /* Background — Premium Theme */
+  --bg:         #FEFBF7;   /* warm ivory */
+  --bg-warm:    #F9F7F3;   /* lighter ivory for alternating sections */
   --bg-surface: #FFFFFF;
-  --bg-navy:    #0E2040;   /* footer, dark accent sections */
+  --bg-navy:    #0D1F3C;   /* deep midnight navy */
+  --bg-navy-dark: #081528;  /* darker navy accent */
 
-  /* Brand */
-  --navy:       #1A3668;
-  --navy-dark:  #0E2040;
-  --navy-mid:   #24407C;
-  --navy-faint: rgba(26, 54, 104, 0.06);
-  --navy-faint-border: rgba(26, 54, 104, 0.12);
+  /* Brand — Deep Navy, Champagne Gold */
+  --navy:       #0D1F3C;   /* deep midnight navy */
+  --navy-dark:  #081528;   /* darker navy accent */
+  --navy-mid:   #1A3A5C;   /* medium navy */
+  --navy-faint: rgba(13, 31, 60, 0.06);
+  --navy-faint-border: rgba(13, 31, 60, 0.12);
 
-  --gold:       #9A7815;   /* deep, readable gold on white */
-  --gold-warm:  #B8921A;
-  --gold-light: #C9A430;
-  --gold-faint: rgba(154, 120, 21, 0.08);
-  --border-gold: rgba(154, 120, 21, 0.20);
+  --gold:       #C9A961;   /* champagne gold — warm, restrained */
+  --gold-warm:  #D4B06C;   /* warmer champagne */
+  --gold-light: #DFBB7A;   /* lighter champagne */
+  --gold-faint: rgba(201, 169, 97, 0.08);
+  --border-gold: rgba(201, 169, 97, 0.20);
+
+  /* Ivory Accent */
+  --ivory:      #F5F3F0;   /* soft ivory for backgrounds */
+  --ivory-dark: #EDE9E1;   /* slightly darker ivory */
 
   /* Text */
-  --text:           #0D1A2E;   /* near-navy black */
-  --text-secondary: #4A5568;
-  --text-muted:     #8294A6;
-  --text-faint:     #B0BCC8;
+  --text:           #0D1F3C;   /* deep navy for text */
+  --text-secondary: #3D4F64;
+  --text-muted:     #7A8899;
+  --text-faint:     #A8B5C4;
+  --text-on-navy:   #F5F3F0;  /* ivory text on navy */
 
   /* Borders */
-  --border:       #E4E0D8;   /* warm-tinted border */
-  --border-light: #EDE9E1;
+  --border:       #E8E4DC;   /* warm-tinted border on light */
+  --border-light: #F0EBE5;
+  --border-navy:  rgba(201, 169, 97, 0.15);  /* gold-tinted border on navy */
 
   /* Shadows */
-  --shadow-xs: 0 1px 3px  rgba(14,32,64,0.04);
-  --shadow-sm: 0 2px 8px  rgba(14,32,64,0.06);
-  --shadow-md: 0 4px 20px rgba(14,32,64,0.08);
-  --shadow-lg: 0 8px 40px rgba(14,32,64,0.10);
-  --shadow-xl: 0 16px 60px rgba(14,32,64,0.12);
+  --shadow-xs: 0 1px 3px  rgba(13,31,60,0.06);
+  --shadow-sm: 0 2px 8px  rgba(13,31,60,0.08);
+  --shadow-md: 0 4px 20px rgba(13,31,60,0.10);
+  --shadow-lg: 0 8px 40px rgba(13,31,60,0.12);
+  --shadow-xl: 0 16px 60px rgba(13,31,60,0.14);
 
   --max-width: 1200px;
 }
@@ -241,15 +248,15 @@ input, textarea { font-family: inherit; }
   align-items: center;
   gap: 8px;
   padding: 13px 28px;
-  background: var(--navy);
-  color: #fff;
+  background: var(--gold);
+  color: var(--navy);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.2px;
   border-radius: 8px;
   transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
-  box-shadow: 0 2px 10px rgba(14,32,64,0.22);
+  box-shadow: 0 2px 10px rgba(201, 169, 97, 0.18);
   border: none;
   will-change: transform;
   position: relative;
@@ -259,7 +266,7 @@ input, textarea { font-family: inherit; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(13,31,60,0.08) 50%, transparent 100%);
   transform: translateX(-100%);
   transition: transform 0s;
   pointer-events: none;
@@ -269,11 +276,11 @@ input, textarea { font-family: inherit; }
   transition: transform 0.45s ease;
 }
 .btn-gold:hover {
-  background: var(--navy-dark);
+  background: var(--gold-warm);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(14,32,64,0.32);
+  box-shadow: 0 8px 24px rgba(201, 169, 97, 0.24);
 }
-.btn-gold:active { transform: none; box-shadow: 0 1px 4px rgba(14,32,64,0.18); }
+.btn-gold:active { transform: none; box-shadow: 0 1px 4px rgba(201, 169, 97, 0.14); }
 
 .btn-outline {
   display: inline-flex;
@@ -929,6 +936,19 @@ input, textarea { font-family: inherit; }
   line-height: 1.78;
   margin-bottom: 28px;
 }
+.product-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.product-actions a { text-align: center; justify-content: center; }
+.product-more { display: inline-block; margin-top: 20px; color: var(--navy); font-weight: 600; }
+.handylink-interface { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.feeza-layout { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 768px) { .feeza-layout { grid-template-columns: minmax(160px, 240px) 1fr; gap: 48px; } }
+.feeza-logo-wrap { width: min(100%, 220px); margin: 0 auto; }
+.feeza-logo { display: block; width: 100%; height: auto; border-radius: 16px; }
+.feeza-details { color: var(--text-secondary); line-height: 1.75; margin-bottom: 28px; }
+.feeza-details h3 { color: var(--text); font-size: 18px; margin-bottom: 12px; }
+.feeza-details ol { padding-left: 22px; margin-bottom: 16px; }
+.feeza-details li { margin-bottom: 8px; }
+@media (max-width: 580px) { .product-actions a { width: 100%; } }
 
 .feature-list { margin-bottom: 32px; }
 .feature-list li {
@@ -1167,7 +1187,7 @@ input, textarea { font-family: inherit; }
   grid-template-columns: repeat(2, 1fr);
 }
 @media (min-width: 768px)  { .team-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-@media (min-width: 1024px) { .team-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
 
 .team-card {
   border-radius: 14px;
@@ -1570,6 +1590,51 @@ input, textarea { font-family: inherit; }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1.2px;
+}
+
+/* — Premium Projects Page Layouts — */
+.products-section { background: linear-gradient(135deg, var(--bg-navy) 0%, var(--navy-dark) 100%); }
+
+.handylink-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 48px 0;
+}
+
+.feeza-section { background: var(--ivory); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+.feeza-showcase {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .feeza-showcase {
+    grid-template-columns: minmax(220px, 320px) 1fr;
+    gap: 56px;
+  }
+}
+@media (max-width: 767px) {
+  .feeza-showcase {
+    text-align: center;
+  }
+  .feeza-showcase-left {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.feeza-showcase-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feeza-showcase-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 /* =============================================================

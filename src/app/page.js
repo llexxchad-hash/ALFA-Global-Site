@@ -2,6 +2,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import AnimatedCounter from '@/components/AnimatedCounter';
+import { DownloadButtons, FeezaPreview, HandyLinkPreview, handyLinkDescription } from '@/components/ProductContent';
 
 const Globe = dynamic(() => import('@/components/Globe'), { ssr: false });
 const HeroCanvas = dynamic(() => import('@/components/HeroCanvas'), { ssr: false });
@@ -240,7 +241,7 @@ export default function HomePage() {
                       <div className="product-logo-wrap">
                         <img
                           src="/images/logo/product%20logo.png"
-                          alt="HandyLink"
+                          alt="HandyLink Connect"
                           style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
                         />
                       </div>
@@ -249,20 +250,17 @@ export default function HomePage() {
                       </div>
                     </div>
                     <h2 className="product-title">
-                      Handy<span className="text-gold-gradient">Link</span>
+                      HandyLink <span className="text-gold-gradient">Connect</span>
                     </h2>
                     <p className="product-desc">
-                      HandyLink is a digital service marketplace that connects people with
-                      trusted local professionals for services such as electrical work, plumbing,
-                      cleaning, repairs, and more. Built to empower service providers and deliver
-                      convenience to customers across communities.
+                      {handyLinkDescription}
                     </p>
                     <ul className="feature-list">
                       {[
-                        'Connect with verified professionals',
-                        'Book services instantly',
-                        'Secure payment processing',
-                        'Rating and review system',
+                        'Browse local services',
+                        'Explore provider profiles',
+                        'Request a booking',
+                        'Showcase your business',
                       ].map((feature) => (
                         <li key={feature}>
                           <div className="feature-check">
@@ -274,24 +272,22 @@ export default function HomePage() {
                         </li>
                       ))}
                     </ul>
-                    <Link href="/projects" className="btn-gold">
-                      Learn More
-                      <ArrowIcon />
-                    </Link>
+                    <DownloadButtons />
+                    <Link href="/projects#product" className="product-more">Learn more about HandyLink Connect &rarr;</Link>
                   </div>
 
-                  {/* Phone Visual */}
-                  <div className="phone-mockup">
-                    <img
-                      src="/images/handylink-preview.gif"
-                      alt="HandyLink App Preview"
-                      className="phone-mockup-gif"
-                      loading="lazy"
-                    />
-                  </div>
+                  <HandyLinkPreview />
                 </div>
               </div>
             </div>
+          </AnimateOnScroll>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <AnimateOnScroll>
+            <FeezaPreview />
           </AnimateOnScroll>
         </div>
       </section>

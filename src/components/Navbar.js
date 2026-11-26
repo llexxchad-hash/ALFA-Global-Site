@@ -63,7 +63,7 @@ export default function Navbar() {
         </div>
 
         <div className="nav-right">
-          <Link href="/projects" className="nav-btn-outline">HandyLink</Link>
+          <Link href="/projects" className="nav-btn-outline">HandyLink Connect</Link>
           <Link href="/projects#product" className="nav-btn-gold">Our Products</Link>
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -89,7 +89,7 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="mobile-nav-buttons">
-            <Link href="/projects" className="nav-btn-outline">HandyLink</Link>
+            <Link href="/projects" className="nav-btn-outline">HandyLink Connect</Link>
             <Link href="/projects#product" className="nav-btn-gold">Our Products</Link>
           </div>
         </div>

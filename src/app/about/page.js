@@ -48,7 +48,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   We believe in creating enterprises that solve real problems — starting
-                  with HandyLink, our first platform, which transforms how people
+                  with HandyLink Connect, our first platform, which transforms how people
                   find and connect with service professionals in their communities.
                 </p>
               </div>

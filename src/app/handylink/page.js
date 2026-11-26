@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { DownloadButtons, handyLinkDescription } from '@/components/ProductContent';
 
 export const metadata = {
-  title: 'HandyLink — Find Local Services | ALFA Global',
-  description: 'HandyLink connects you with trusted local service providers for home repairs, cleaning, electrical work, and more. Download on iOS and Android.',
+  title: 'HandyLink Connect — Find Local Services | ALFA Global',
+  description: 'HandyLink Connect helps people in Liberia find and book local services.',
 };
 
 export default function HandyLinkMarketingPage() {
@@ -17,18 +18,10 @@ export default function HandyLinkMarketingPage() {
             HandyLink <span className="text-gold-gradient">Connect</span>
           </h1>
           <p className="section-text animate-fade-in-up" style={{ maxWidth: 600, margin: '0 auto 2rem', animationDelay: '0.15s' }}>
-            Find trusted local service providers for any job — home repairs, cleaning, electrical,
-            plumbing, and more. Book in minutes, pay securely.
+            {handyLinkDescription}
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', animationDelay: '0.3s' }} className="animate-fade-in-up">
-            <a
-              href="https://apps.apple.com/app/handylink-connect/id6745811663"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              Download on iOS
-            </a>
+            <DownloadButtons />
             <Link href="/support" className="btn btn-outline">
               Get Support
             </Link>
@@ -55,7 +48,7 @@ export default function HandyLinkMarketingPage() {
                   </svg>
                 ),
                 title: 'Verified Providers',
-                desc: 'Every service provider goes through identity and document verification before being listed.',
+                desc: 'Explore profiles of local service providers and their work.',
               },
               {
                 icon: (
@@ -88,15 +81,6 @@ export default function HandyLinkMarketingPage() {
               {
                 icon: (
                   <svg viewBox="0 0 24 24" fill="none" style={{ width: 32, height: 32 }}>
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                ),
-                title: 'Secure Payments',
-                desc: 'Pay securely within the app. Earnings are released to providers only after job completion.',
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 24 24" fill="none" style={{ width: 32, height: 32 }}>
                     <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
                     <path d="M12 8v4l3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   </svg>
@@ -123,17 +107,10 @@ export default function HandyLinkMarketingPage() {
             Ready to find a <span className="text-gold-gradient">trusted professional</span>?
           </h2>
           <p className="section-text" style={{ maxWidth: 480, margin: '0 auto 2rem' }}>
-            Join thousands of clients and service providers already using HandyLink.
+            Discover local services and connect with providers through HandyLink Connect.
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a
-              href="https://apps.apple.com/app/handylink-connect/id6745811663"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              Download on the App Store
-            </a>
+            <DownloadButtons />
             <Link href="/support" className="btn btn-outline">
               Support
             </Link>

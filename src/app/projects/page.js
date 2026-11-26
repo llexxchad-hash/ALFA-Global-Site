@@ -1,9 +1,9 @@
-import Link from 'next/link';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
+import { DownloadButtons, FeezaPreview, HandyLinkPreview, handyLinkDescription } from '@/components/ProductContent';
 
 export const metadata = {
   title: 'Projects | ALFA Global Ltd',
-  description: 'Explore the digital products and ventures built by ALFA Global Ltd, starting with HandyLink.',
+  description: 'Discover HandyLink Connect and FEEZA, an upcoming project from ALFA Global Ltd.',
 };
 
 export default function ProjectsPage() {
@@ -11,11 +11,11 @@ export default function ProjectsPage() {
     <>
       {/* ══════ PAGE HEADER ══════ */}
       <section className="page-header bg-grid">
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(201,168,76,0.03), transparent)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(201,169,97,0.03), transparent)' }} />
         <div className="container" style={{ position: 'relative' }}>
           <span className="section-label animate-fade-in">Our Work</span>
           <h1 className="section-title animate-fade-in-up">
-            Projects &amp; <span className="text-gold-gradient">Ventures</span>
+            Products &amp; <span className="text-gold-gradient">Ventures</span>
           </h1>
           <p className="section-text animate-fade-in-up" style={{ maxWidth: 640, margin: '0 auto', animationDelay: '0.15s' }}>
             Discover the platforms and solutions we&apos;re building to transform
@@ -24,84 +24,94 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ══════ FEATURED PROJECT: HANDYLINK ══════ */}
-      <section className="section" style={{ paddingTop: 96, paddingBottom: 96 }}>
+      {/* ══════ HANDYLINK CONNECT — LIVE PRODUCT ══════ */}
+      <section id="product" className="section products-section" style={{ paddingTop: 96, paddingBottom: 96, background: 'linear-gradient(to bottom, var(--bg-navy) 0%, var(--navy-dark) 100%)' }}>
         <div className="container">
           <AnimateOnScroll>
-            <div style={{ marginBottom: 48 }}>
-              <span className="section-label">Featured Project</span>
-              <h2 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.3px' }}>Our Flagship Product</h2>
+            <div style={{ marginBottom: 56, textAlign: 'center' }}>
+              <span className="section-label" style={{ color: 'var(--gold)', textTransform: 'uppercase', fontSize: '12px', fontWeight: '600', letterSpacing: '2px' }}>Live Product</span>
+              <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: '700', letterSpacing: '-0.3px', color: 'var(--text-on-navy)', marginTop: 12, marginBottom: 28 }}>HandyLink Connect</h2>
+              <p style={{ color: 'var(--text-on-navy)', fontSize: '17px', lineHeight: '1.75', maxWidth: '640px', margin: '0 auto' }}>Find local services, explore provider profiles, and request a booking through HandyLink Connect. For service providers, a monthly subscription offers a place to showcase their work and connect with customers.</p>
             </div>
           </AnimateOnScroll>
 
           <AnimateOnScroll delay={100}>
-            <div className="project-featured">
-              <div className="project-glow1" />
-              <div className="project-glow2" />
+            <div className="handylink-showcase">
+              <div style={{ background: 'var(--bg-navy)', borderRadius: '20px', overflow: 'hidden', padding: '48px 24px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <HandyLinkPreview />
+              </div>
+            </div>
+          </AnimateOnScroll>
 
-              <div className="project-inner">
-                <div className="project-layout">
-                  {/* Project Info */}
-                  <div>
-                    <div className="project-header">
-                      <div className="project-logo">
-                        <img
-                          src="/images/logo/product%20logo.png"
-                          alt="HandyLink"
-                          className="project-logo-img"
-                        />
-                      </div>
-                      <div>
-                        <h3 className="project-name">HandyLink</h3>
-                        <p className="project-type">Service Marketplace Platform</p>
-                      </div>
-                    </div>
+          <AnimateOnScroll delay={150}>
+            <div style={{ marginTop: 48, display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
+              <DownloadButtons />
+            </div>
+          </AnimateOnScroll>
+        </div>
+      </section>
 
-                    <p className="project-desc">
-                      HandyLink is a digital service marketplace that connects people with trusted
-                      local professionals for services such as electrical work, plumbing, cleaning,
-                      repairs, and more. The platform is designed to make it simple for customers to
-                      find, book, and pay for professional services — while giving service providers
-                      the tools they need to grow their businesses.
-                    </p>
+      {/* ══════ FEEZA — UPCOMING PROJECT ══════ */}
+      <section id="feeza" className="section feeza-section" style={{ paddingTop: 96, paddingBottom: 96, background: 'var(--ivory)' }}>
+        <div className="container">
+          <AnimateOnScroll>
+            <div style={{ marginBottom: 56, textAlign: 'center' }}>
+              <span className="section-label" style={{ color: 'var(--navy)', textTransform: 'uppercase', fontSize: '12px', fontWeight: '600', letterSpacing: '2px' }}>Upcoming Project</span>
+              <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: '700', letterSpacing: '-0.3px', color: 'var(--navy)', marginTop: 12 }}>Tuition clearance with a tap.</h2>
+            </div>
+          </AnimateOnScroll>
 
-                    <div className="project-features">
-                      {[
-                        { title: 'For Customers', items: ['Search and discover services', 'View provider profiles and reviews', 'Book appointments instantly', 'Secure in-app payments'] },
-                        { title: 'For Professionals', items: ['Create a business profile', 'Manage bookings and schedule', 'Receive secure payments', 'Build reputation with reviews'] },
-                      ].map((column) => (
-                        <div key={column.title}>
-                          <h4>{column.title}</h4>
-                          <ul>
-                            {column.items.map((item) => (
-                              <li key={item}>
-                                <svg viewBox="0 0 16 16" fill="none" style={{ width: 16, height: 16, color: 'var(--gold)', marginTop: 2, flexShrink: 0 }}>
-                                  <path d="M4 8L7 11L12 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
+          <AnimateOnScroll delay={100}>
+            <div className="feeza-showcase">
+              <div className="feeza-showcase-left">
+                <img 
+                  src="/images/feeza-student-id.png" 
+                  alt="FEEZA NFC Student ID Card" 
+                  style={{ width: '100%', maxWidth: '320px', height: 'auto', borderRadius: '16px', boxShadow: 'var(--shadow-lg)' }}
+                />
+              </div>
+              <div className="feeza-showcase-right">
+                <p style={{ color: 'var(--text-secondary)', fontSize: '17px', lineHeight: '1.8', marginBottom: '24px' }}>
+                  FEEZA is an upcoming project from ALFA Global for Liberian schools. At the start of a clearance session, authorized staff would select the class, academic year, and semester once. Each student would then tap a school-issued ID so staff could check the student&apos;s identity, outstanding balance, and clearance status against the school&apos;s records.
+                </p>
+                
+                <div style={{ marginBottom: '28px' }}>
+                  <h4 style={{ color: 'var(--navy)', fontSize: '15px', fontWeight: '600', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>How it works:</h4>
+                  <ol style={{ paddingLeft: '20px', color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.8' }}>
+                    <li style={{ marginBottom: '8px' }}>Staff select the class, academic year, and semester at session start</li>
+                    <li style={{ marginBottom: '8px' }}>Student taps their NFC-enabled school ID</li>
+                    <li style={{ marginBottom: '8px' }}>Staff immediately see the student&apos;s identity, balance, and clearance status</li>
+                    <li>Schools retain full control over balances and clearance decisions</li>
+                  </ol>
+                </div>
 
-                    <div className="tech-tags">
-                      {['React Native', 'Expo', 'Laravel', 'Mobile App', 'Marketplace'].map((tag) => (
-                        <span key={tag} className="tech-tag">{tag}</span>
-                      ))}
-                    </div>
-                  </div>
+                <p style={{ color: 'var(--text-muted)', fontSize: '14px', lineHeight: '1.7', marginBottom: '28px', fontStyle: 'italic' }}>
+                  FEEZA is a verification and reporting tool in development. It does not process payments, is not yet deployed in schools, and has no confirmed school partners at this time.
+                </p>
 
-                  {/* App Preview */}
-                  <div className="project-preview">
-                    <img
-                      src="/images/handylink-preview.gif"
-                      alt="HandyLink App Preview"
-                      className="project-preview-gif"
-                      loading="lazy"
-                    />
-                  </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', flexDirection: 'column' }}>
+                  <a 
+                    href="/assets/FEEZA-Project-Brief.pdf" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="btn-gold"
+                    style={{ display: 'inline-flex', textAlign: 'center' }}
+                  >
+                    Read the FEEZA project brief
+                    <svg viewBox="0 0 16 16" fill="none" style={{ width: 16, height: 16 }}>
+                      <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                  <a 
+                    href="mailto:alfagloballtd4@gmail.com?subject=FEEZA%20school%20inquiry"
+                    className="btn-gold"
+                    style={{ display: 'inline-flex', textAlign: 'center' }}
+                  >
+                    Bring FEEZA to your school
+                    <svg viewBox="0 0 16 16" fill="none" style={{ width: 16, height: 16 }}>
+                      <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
                 </div>
               </div>
             </div>
@@ -109,8 +119,8 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ══════ UPCOMING SECTION ══════ */}
-      <section className="section" style={{ paddingTop: 96, paddingBottom: 96 }}>
+      {/* ══════ WHAT'S NEXT ══════ */}
+      <section className="section" style={{ paddingTop: 96, paddingBottom: 96, background: 'var(--bg)' }}>
         <div className="container">
           <AnimateOnScroll>
             <div className="section-center">
@@ -119,7 +129,7 @@ export default function ProjectsPage() {
                 More to Come
               </h2>
               <p className="section-text" style={{ maxWidth: 520, margin: '0 auto' }}>
-                HandyLink is just the beginning. We have ambitious plans to build and acquire
+                HandyLink Connect is just the beginning. We have ambitious plans to build and acquire
                 more innovative ventures across multiple sectors.
               </p>
             </div>

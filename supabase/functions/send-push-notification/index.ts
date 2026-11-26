@@ -20,6 +20,7 @@ const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 interface PushPayload {
   user_id?: string;
   user_ids?: string[];
+  notify_admins?: boolean;
   title: string;
   body: string;
   data?: Record<string, unknown>;
@@ -88,23 +89,44 @@ serve(async (req: Request) => {
     if (payload.user_id) userIds.push(payload.user_id);
     if (payload.user_ids?.length) userIds.push(...payload.user_ids);
 
-    if (userIds.length === 0) {
+    // Validate that we have at least one target
+    if (userIds.length === 0 && !payload.notify_admins) {
       return new Response(
-        JSON.stringify({ error: 'user_id or user_ids required' }),
+        JSON.stringify({ error: 'user_id, user_ids, or notify_admins required' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
     // Query push tokens from database
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-    const { data: tokenRows } = await supabase
-      .from('push_tokens')
-      .select('expo_push_token')
-      .in('user_id', userIds);
 
-    const tokens = (tokenRows || [])
-      .map((r) => r.expo_push_token)
-      .filter((t) => t && t.startsWith('ExponentPushToken'));
+    const tokens: string[] = [];
+
+    // Regular user tokens
+    if (userIds.length > 0) {
+      const { data: tokenRows } = await supabase
+        .from('push_tokens')
+        .select('expo_push_token')
+        .in('user_id', userIds);
+      for (const r of tokenRows || []) {
+        if (r.expo_push_token?.startsWith('ExponentPushToken')) {
+          tokens.push(r.expo_push_token);
+        }
+      }
+    }
+
+    // Admin tokens (for admin-targeted notifications)
+    if (payload.notify_admins) {
+      const { data: adminTokenRows } = await supabase
+        .from('admin_push_tokens')
+        .select('expo_push_token')
+        .eq('is_active', true);
+      for (const r of adminTokenRows || []) {
+        if (r.expo_push_token?.startsWith('ExponentPushToken')) {
+          tokens.push(r.expo_push_token);
+        }
+      }
+    }
 
     if (tokens.length === 0) {
       return new Response(
@@ -116,14 +138,16 @@ serve(async (req: Request) => {
     // Send via Expo
     const results = await sendExpoPush(tokens, title, body, data);
 
-    // Also store in notifications table
-    const notifRows = userIds.map((uid) => ({
-      user_id: uid,
-      title,
-      body,
-      data: data || {},
-    }));
-    await supabase.from('notifications').insert(notifRows);
+    // Store in notifications table for regular users (not for admin-only pushes)
+    if (userIds.length > 0) {
+      const notifRows = userIds.map((uid) => ({
+        user_id: uid,
+        title,
+        body,
+        data: data || {},
+      }));
+      await supabase.from('notifications').insert(notifRows);
+    }
 
     return new Response(
       JSON.stringify({ success: true, sent: tokens.length, results }),
